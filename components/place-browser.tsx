@@ -9,6 +9,7 @@ import type { Place } from "@/types/place";
 import { getGoogleMapsSearchUrl } from "@/lib/google-maps";
 import AdminOnly from "@/components/admin-only";
 import { createBrowserSupabaseClient } from "@/lib/supabase-client";
+import EventCalendar from "@/components/event-calendar";
 
 const supabase = createBrowserSupabaseClient();
 
@@ -680,6 +681,22 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
       </div>
 
       <aside className="min-w-0 xl:max-h-[680px] xl:overflow-y-auto xl:pr-2">
+        {placesInMapView.some((place) => place.itemType === "event") && (
+          <div className="mb-6">
+            <EventCalendar
+              events={placesInMapView
+                .filter((place) => place.itemType === "event")
+                .map((place) => ({
+                  id: place.id,
+                  name: place.name,
+                  category: place.category,
+                  start_date: place.start_date!,
+                  end_date: place.end_date,
+                }))}
+            />
+          </div>
+        )}
+
         <h2 className="mb-4 text-xl font-semibold">목록</h2>
 
         {placesInMapView.length === 0 ? (
