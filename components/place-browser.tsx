@@ -352,6 +352,7 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
       event_month: null,
       start_date: null,
       end_date: null,
+      eventCategory: null,
     })),
 
     ...events.map((event) => ({
@@ -372,6 +373,7 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
       end_date: event.end_date,
       tags: event.tags,
       created_at: event.created_at,
+      eventCategory: event.category,
     })),
   ].sort(
     (a, b) =>
@@ -681,7 +683,7 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
       </div>
 
       <aside className="min-w-0 xl:max-h-[680px] xl:overflow-y-auto xl:pr-2">
-        {placesInMapView.some((place) => place.itemType === "event") && (
+        {selectedCategories.includes("event") && (
           <div className="mb-6">
             <EventCalendar
               events={placesInMapView
@@ -689,7 +691,7 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
                 .map((place) => ({
                   id: place.id,
                   name: place.name,
-                  category: place.category,
+                  category: place.eventCategory,
                   start_date: place.start_date!,
                   end_date: place.end_date,
                 }))}
