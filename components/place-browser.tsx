@@ -686,7 +686,7 @@ export default function PlaceBrowser({ places, events }: PlaceBrowserProps) {
         {selectedCategories.includes("event") && (
           <div className="mb-6">
             <EventCalendar
-              events={placesInMapView
+              events={filteredPlaces
                 .filter((place) => place.itemType === "event")
                 .map((place) => ({
                   id: place.id,

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import sharp from "sharp";
+import { revalidatePath } from "next/cache";
 
 export async function createEvent(formData: FormData) {
   const supabase = await createServerSupabaseClient();
@@ -85,6 +86,9 @@ export async function createEvent(formData: FormData) {
   if (error) {
     throw new Error(error.message);
   }
+
+  revalidatePath("/");
+  revalidatePath("/events");
 
   redirect("/");
 }

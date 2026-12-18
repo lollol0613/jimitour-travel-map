@@ -2,6 +2,7 @@ import Link from "next/link";
 import AdminOnly from "@/components/admin-only";
 import { supabase } from "@/lib/supabase";
 import EventBrowser from "@/components/event-browser";
+export const dynamic = "force-dynamic";
 export default async function EventsPage() {
   const { data: events, error } = await supabase
     .from("events")
